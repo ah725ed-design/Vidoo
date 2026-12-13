@@ -676,7 +676,6 @@ fun VidooApp(viewModel: VideoPlayerViewModel) {
                 PlayerScreen(
                     video = video,
                     viewModel = viewModel,
-                    queue = effectiveQueue,
                     hasPrevious = hasPrevious,
                     hasNext = hasNext,
                     onPlayPrevious = {
@@ -694,10 +693,6 @@ fun VidooApp(viewModel: VideoPlayerViewModel) {
                             viewModel.recordVideoPlayed(nextVideo.id)
                             playingVideo = nextVideo
                         }
-                    },
-                    onSelectVideo = { nextVideo ->
-                        viewModel.recordVideoPlayed(nextVideo.id)
-                        playingVideo = nextVideo
                     },
                     onBack = { playingVideo = null }
                 )
