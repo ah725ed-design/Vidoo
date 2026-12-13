@@ -9,8 +9,8 @@
 -dontwarn androidx.room.paging.**
 
 # App database entities and DAOs
--keep class com.example.data.db.** { *; }
--keep class com.example.data.model.** { *; }
+-keep class com.vidoo.tv.data.db.** { *; }
+-keep class com.vidoo.tv.data.model.** { *; }
 
 # Kotlin Coroutines
 -dontwarn kotlinx.coroutines.**

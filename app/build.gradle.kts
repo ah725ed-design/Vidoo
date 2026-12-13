@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example"
+    namespace = "com.vidoo.tv"
     compileSdk { version = release(36) { minorApiLevel = 1 } }
 
     defaultConfig {
-        applicationId = "com.aistudio.videoplayer.vidoo"
+        applicationId = "com.vidoo.tv"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -19,8 +19,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Restrict packaged locales to English and Arabic to reduce resources size
-        resourceConfigurations += listOf("en", "ar")
+        // Restrict packaged library locales to Arabic only to reduce resources size
+        resourceConfigurations += listOf("ar")
 
         ndk {
             abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86"))
@@ -121,7 +121,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material.icons.core)
+    // material.icons.core is already included transitively by material.icons.extended
+    // implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
@@ -148,7 +149,8 @@ dependencies {
     implementation(libs.media3.common)
 
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.coroutines.core)
+    // kotlinx.coroutines.core is already included transitively by kotlinx.coroutines.android
+    // implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.core)
@@ -156,9 +158,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
-    testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
-    testImplementation(libs.roborazzi.junit.rule)
+    // Roborazzi screenshot tests removed; commented to keep test dependencies lean
+    // testImplementation(libs.roborazzi)
+    // testImplementation(libs.roborazzi.compose)
+    // testImplementation(libs.roborazzi.junit.rule)
 
     // androidTest dependencies commented out as instrumented tests are not used
     // androidTestImplementation(platform(libs.androidx.compose.bom))
